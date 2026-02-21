@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ══ Core ══ -->
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ══ Primary SEO ══ -->
+  <title>Vehicle Registry | FleetCommand — Fleet Asset Management</title>
+  <meta name="description"
+    content="Manage your entire fleet in one place. Add, edit, track, and retire trucks, vans, and bikes with real-time status updates, odometer readings, capacity data, and regional filters.">
+  <meta name="keywords"
+    content="fleet management, vehicle registry, asset tracking, truck management, fleet dashboard, vehicle status, odometer, fleet tracking software, transport management">
+  <meta name="author" content="FleetCommand">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- ══ Canonical ══ -->
+  <link rel="canonical" href="/pages/vehicles.html">
+
+  <!-- ══ Open Graph (Facebook / LinkedIn / WhatsApp) ══ -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FleetCommand">
+  <meta property="og:title" content="Vehicle Registry — FleetCommand Fleet Management">
+  <meta property="og:description"
+    content="Real-time fleet asset management: track vehicle status, capacity, odometer, fuel type, and region with full CRUD controls.">
+  <meta property="og:url" content="/pages/vehicles.html">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- ══ Twitter Card ══ -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Vehicle Registry — FleetCommand">
+  <meta name="twitter:description" content="Track, manage and dispatch your entire vehicle fleet from one dashboard.">
+  <meta name="twitter:site" content="@FleetCommand">
+
+  <!-- ══ Mobile & PWA ══ -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="FleetCommand">
+
+  <!-- ══ Favicon (inline SVG) ══ -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234F46E5' stroke-width='2'><rect x='1' y='3' width='15' height='13'/><polygon points='16 8 20 8 23 11 23 16 16 16 16 8'/><circle cx='5.5' cy='18.5' r='2.5'/><circle cx='18.5' cy='18.5' r='2.5'/></svg>">
+
+  <!-- ══ Structured Data — WebApplication ══ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FleetCommand — Vehicle Registry",
+    "description": "Fleet asset management dashboard for tracking vehicles, statuses, odometer readings, maintenance, and regional availability.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "url": "/pages/vehicles.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "FleetCommand"
+    },
+    "featureList": [
+      "Real-time vehicle status tracking",
+      "CRUD operations for fleet assets",
+      "Filter by type, status, and region",
+      "Out-of-service toggle",
+      "Odometer and capacity management"
+    ]
+  }
+  </script>
+
+  <!-- ══ Structured Data — BreadcrumbList ══ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Dashboard",
+        "item": "/pages/dashboard.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Vehicle Registry",
+        "item": "/pages/vehicles.html"
+      }
+    ]
+  }
+  </script>
+
+  <!-- ══ Fonts ══ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- ══ Stylesheets ══ -->
+  <link rel="stylesheet" href="../global.css">
+  <link rel="stylesheet" href="../css/vehicles.css">
+</head>
+
+<body>
+  <div class="app-layout">
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5">
+            <rect x="1" y="3" width="15" height="13" />
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+            <circle cx="5.5" cy="18.5" r="2.5" />
+            <circle cx="18.5" cy="18.5" r="2.5" />
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <div class="brand-name">FleetCommand</div>
+          <div class="brand-sub">Management System</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main</div>
+        <a href="dashboard.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+          Command Center
+        </a>
+
+        <div class="nav-section-label">Fleet</div>
+        <a href="vehicles.html" class="nav-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <rect x="1" y="3" width="15" height="13" />
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+            <circle cx="5.5" cy="18.5" r="2.5" />
+            <circle cx="18.5" cy="18.5" r="2.5" />
+          </svg>
+          Vehicle Registry
+        </a>
+        <a href="trips.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M3 11l19-9-9 19-2-8-8-2z" />
+          </svg>
+          Trip Dispatcher
+        </a>
+        <a href="maintenance.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path
+              d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+          </svg>
+          Maintenance Logs
+        </a>
+
+        <div class="nav-section-label">People</div>
+        <a href="drivers.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 00-3-3.87" />
+            <path d="M16 3.13a4 4 0 010 7.75" />
+          </svg>
+          Driver Profiles
+        </a>
+
+        <div class="nav-section-label">Finance</div>
+        <a href="fuel.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M3 22V8a2 2 0 012-2h2V4a1 1 0 011-1h4a1 1 0 011 1v2h2a2 2 0 012 2v14" />
+            <path d="M14 22V12H10v10M19 2h-2a2 2 0 00-2 2v4h4V4a2 2 0 00-2-2h2" />
+          </svg>
+          Fuel & Expenses
+        </a>
+        <a href="analytics.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          Analytics & Reports
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user" onclick="handleLogout()">
+          <div class="user-avatar" id="userAvatar">FM</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">Fleet Manager</div>
+            <div class="user-role" id="userRole">Fleet Manager</div>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"
+            style="width:14px;height:14px;margin-left:auto">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══ MAIN CONTENT ══ -->
+    <div class="main-content">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="btn btn-ghost btn-icon" id="mobile-menu-btn" onclick="toggleSidebar()"
+          aria-label="Toggle sidebar" style="display:none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <div class="topbar-title">
+          <h1>Vehicle Registry</h1>
+          <p>Asset lifecycle management &amp; fleet tracking</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="vehicles-count-pill" id="vehicleCountPill">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <rect x="1" y="3" width="15" height="13" />
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+            </svg>
+            <span id="totalVehicleCount">0</span> Vehicles
+          </div>
+          <button class="btn btn-primary" id="addVehicleBtn" onclick="openAddModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Add Vehicle
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="page-content fade-in">
+
+        <!-- KPI Strip -->
+        <div class="kpi-grid" id="kpiGrid">
+          <!-- Filled by JS -->
+          <div class="kpi-card skeleton-card">
+            <div class="skeleton" style="height:80px"></div>
+          </div>
+          <div class="kpi-card skeleton-card">
+            <div class="skeleton" style="height:80px"></div>
+          </div>
+          <div class="kpi-card skeleton-card">
+            <div class="skeleton" style="height:80px"></div>
+          </div>
+          <div class="kpi-card skeleton-card">
+            <div class="skeleton" style="height:80px"></div>
+          </div>
+        </div>
+
+        <!-- Filters + Table Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-row">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div
+                  style="width:32px;height:32px;background:linear-gradient(135deg,#2563EB,#60A5FA);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                    stroke-width="2.5" style="width:16px;height:16px">
+                    <rect x="1" y="3" width="15" height="13" />
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg>
+                </div>
+                <div class="card-title">All Vehicles</div>
+              </div>
+              <div id="vehicleCountPill2"></div>
+            </div>
+            <div class="filter-bar">
+              <!-- Search -->
+              <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" class="form-control" id="searchInput" placeholder="Search by name, plate…"
+                  oninput="handleSearch()">
+              </div>
+              <!-- Type filter -->
+              <select class="form-control filter-select" id="typeFilter" onchange="loadVehicles()">
+                <option value="">All Types</option>
+                <option value="Truck">Truck</option>
+                <option value="Van">Van</option>
+                <option value="Bike">Bike</option>
+              </select>
+              <!-- Status filter -->
+              <select class="form-control filter-select" id="statusFilter" onchange="loadVehicles()">
+                <option value="">All Status</option>
+                <option value="Active">Active</option>
+                <option value="On Trip">On Trip</option>
+                <option value="In Shop">In Shop</option>
+                <option value="Retired">Retired</option>
+              </select>
+              <!-- Region filter -->
+              <select class="form-control filter-select" id="regionFilter" onchange="loadVehicles()">
+                <option value="">All Regions</option>
+                <option value="North">North</option>
+                <option value="South">South</option>
+                <option value="East">East</option>
+                <option value="West">West</option>
+              </select>
+              <!-- Refresh -->
+              <button class="btn btn-outline btn-icon" onclick="loadVehicles()" title="Refresh">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <polyline points="23 4 23 10 17 10" />
+                  <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Vehicle</th>
+                  <th>License Plate</th>
+                  <th>Type</th>
+                  <th>Max Capacity</th>
+                  <th>Odometer</th>
+                  <th>Region</th>
+                  <th>Status</th>
+                  <th>Out of Service</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="vehicleTableBody">
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+            <!-- Empty & Loading states -->
+            <div class="empty-state hidden" id="emptyState">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5">
+                <rect x="1" y="3" width="15" height="13" />
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+              <h3>No vehicles found</h3>
+              <p>Try adjusting filters or add a new vehicle.</p>
+            </div>
+            <div class="loading-bar hidden" id="loadingBar">
+              <div class="loading-bar-fill"></div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="table-footer" id="tableFooter">
+            <span class="result-count" id="resultCount">Loading…</span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ══ ADD / EDIT MODAL ══ -->
+  <div class="modal-overlay" id="vehicleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modalTitle">Add Vehicle</span>
+        <button class="modal-close" onclick="closeModal('vehicleModal')" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="vehicleForm" novalidate>
+          <input type="hidden" id="vehicleId">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="v-name">Vehicle Name *</label>
+              <input type="text" class="form-control" id="v-name" placeholder="e.g. Thunder Hauler" required>
+              <span class="form-error hidden" id="v-name-err">Name is required</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="v-model">Model *</label>
+              <input type="text" class="form-control" id="v-model" placeholder="e.g. Tata Prima 4028.S" required>
+              <span class="form-error hidden" id="v-model-err">Model is required</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="v-plate">License Plate *</label>
+              <input type="text" class="form-control" id="v-plate" placeholder="e.g. GJ01AB1234"
+                style="text-transform:uppercase" required maxlength="13">
+              <span class="form-error hidden" id="v-plate-err">Invalid format. Use: GJ01AB1234 or MH12A1234</span>
+              <span class="form-hint">Format: State code + RTO + Series + Number (e.g. GJ01AB1234)</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="v-type">Vehicle Type *</label>
+              <select class="form-control" id="v-type" required>
+                <option value="">Select type</option>
+                <option value="Truck">Truck</option>
+                <option value="Van">Van</option>
+                <option value="Bike">Bike</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="v-capacity">Max Capacity (kg) *</label>
+              <input type="number" class="form-control" id="v-capacity" placeholder="e.g. 5000" min="0" required>
+              <span class="form-error hidden" id="v-capacity-err">Capacity must be greater than 0</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="v-odometer">Odometer (km)</label>
+              <input type="number" class="form-control" id="v-odometer" placeholder="e.g. 45200" min="0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="v-region">Region</label>
+              <select class="form-control" id="v-region">
+                <option value="North">North</option>
+                <option value="South">South</option>
+                <option value="East">East</option>
+                <option value="West">West</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="v-fuel">Fuel Type</label>
+              <select class="form-control" id="v-fuel">
+                <option value="Diesel">Diesel</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Electric">Electric</option>
+                <option value="CNG">CNG</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="v-year">Year</label>
+              <input type="number" class="form-control" id="v-year" placeholder="e.g. 2022" min="2000" max="2030">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="v-cost">Acquisition Cost (₹)</label>
+              <input type="number" class="form-control" id="v-cost" placeholder="e.g. 2500000" min="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="v-notes">Notes</label>
+            <textarea class="form-control" id="v-notes" rows="2" placeholder="Any additional notes…"
+              style="resize:vertical"></textarea>
+          </div>
+
+          <!-- Error banner -->
+          <div class="form-banner error hidden" id="formError">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span id="formErrorMsg"></span>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('vehicleModal')">Cancel</button>
+        <button class="btn btn-primary" id="saveBtn" onclick="saveVehicle()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span id="saveBtnText">Save Vehicle</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DELETE CONFIRM MODAL ══ -->
+  <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true">
+    <div class="modal confirm-dialog">
+      <div class="modal-body" style="padding:32px 24px">
+        <div class="confirm-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14H6L5 6" />
+            <path d="M10 11v6M14 11v6" />
+            <path d="M9 6V4h6v2" />
+          </svg>
+        </div>
+        <h3>Delete Vehicle?</h3>
+        <p id="deleteMsg" style="margin-top:8px">This will permanently remove the vehicle from the registry.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('deleteModal')">Cancel</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14H6L5 6" />
+          </svg>
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/vehicles.js"></script>
+</body>
+
+</html>

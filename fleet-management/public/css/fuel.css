@@ -1,0 +1,329 @@
+/* ============================================================
+   fuel.css — Fuel & Expense Logging Page Styles
+   ============================================================ */
+
+/* ══ Count pill (topbar) ══ */
+.fuel-count-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.fuel-count-pill svg {
+    width: 15px;
+    height: 15px;
+    color: var(--color-success);
+}
+
+/* ══ KPI icon colours ══ */
+.kpi-icon.green {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.kpi-icon.amber {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+.kpi-icon.red {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.kpi-icon.blue {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.kpi-icon.teal {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+/* Positive / negative profit value colour */
+.kpi-value.positive {
+    color: var(--color-success);
+}
+
+.kpi-value.negative {
+    color: var(--color-danger);
+}
+
+/* ══ Fuel page KPI overrides — long cost values need smaller font ══ */
+.kpi-value {
+    font-size: 1.6rem !important;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kpi-label {
+    font-size: 0.67rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kpi-sub {
+    font-size: 0.7rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ══ Date range filter group — keep inline ══ */
+.date-range-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.date-range-group input[type="date"] {
+    min-width: 130px;
+}
+
+.date-sep {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* ══ Table summary (footer right) ══ */
+.table-summary {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-success);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ══ Vehicle cell ══ */
+.vehicle-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.v-name {
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+.v-plate {
+    display: inline-block;
+    background: #F3F4F6;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-secondary);
+}
+
+/* ══ Cost cell  ══ */
+.cost-cell {
+    font-weight: 700;
+    color: var(--color-danger);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ══ Efficiency badge ══ */
+.efficiency-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.efficiency-badge.good {
+    background: var(--color-success-light);
+    color: #065F46;
+}
+
+.efficiency-badge.mid {
+    background: var(--color-warning-light);
+    color: #92400E;
+}
+
+.efficiency-badge.low {
+    background: var(--color-danger-light);
+    color: #991B1B;
+}
+
+/* ══ Form section label ══ */
+.form-section-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin: 18px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-section-label svg {
+    width: 13px;
+    height: 13px;
+    color: var(--color-success);
+}
+
+/* ══ 3-column form row ══ */
+.form-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+/* ══ Auto-calc badge on label ══ */
+.auto-calc-badge {
+    display: inline-block;
+    background: var(--color-success-light);
+    color: #065F46;
+    border: 1px solid var(--color-success);
+    border-radius: 8px;
+    padding: 1px 6px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    vertical-align: middle;
+    margin-left: 4px;
+}
+
+/* Total cost field has a special tinted background to signal it's calculated */
+.total-cost-field {
+    background: #F0FDF4 !important;
+    border-color: var(--color-success) !important;
+    color: var(--color-success);
+    font-weight: 700;
+}
+
+.total-cost-field.manual-override {
+    background: #FFFBEB !important;
+    border-color: var(--color-warning) !important;
+    color: var(--color-warning);
+}
+
+/* ══ Efficiency preview (inside modal) ══ */
+.efficiency-preview {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 6px 10px;
+    background: var(--color-success-light);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #065F46;
+}
+
+.eff-icon {
+    font-size: 1rem;
+}
+
+/* ══ Form banner ══ */
+.form-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: var(--border-radius-md);
+    font-size: 0.825rem;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+.form-banner svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.form-banner.error {
+    background: var(--color-danger-light);
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+/* ══ Loading bar ══ */
+.loading-bar {
+    height: 3px;
+    background: #E5E7EB;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    background: var(--color-success);
+    border-radius: 4px;
+    animation: loading-slide 1.2s ease-in-out infinite;
+    width: 40%;
+}
+
+@keyframes loading-slide {
+    0% {
+        margin-left: -40%;
+    }
+
+    100% {
+        margin-left: 100%;
+    }
+}
+
+/* ══ Table footer ══ */
+.table-footer {
+    padding: 12px 22px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.result-count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ══ Modal wide ══ */
+.modal-lg {
+    max-width: 720px;
+}
+
+/* ══ Responsive ══ */
+@media (max-width: 1024px) {
+    .date-range-group {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .fuel-count-pill {
+        display: none;
+    }
+
+    .form-row-3 {
+        grid-template-columns: 1fr;
+    }
+}

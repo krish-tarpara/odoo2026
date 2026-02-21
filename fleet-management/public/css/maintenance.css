@@ -1,0 +1,335 @@
+/* ============================================================
+   maintenance.css — Maintenance & Service Logs Page Styles
+   ============================================================ */
+
+/* ══ Log count pill (topbar) ══ */
+.maint-count-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.maint-count-pill svg {
+    width: 15px;
+    height: 15px;
+    color: var(--color-warning);
+}
+
+/* ══ KPI icon colours ══ */
+.kpi-icon.amber {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+.kpi-icon.red {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.kpi-icon.green {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.kpi-icon.blue {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+/* ══ In-shop alert banner (top of table) ══ */
+.in-shop-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-warning-light);
+    border: 1px solid #FCD34D;
+    border-radius: var(--border-radius-md);
+    padding: 11px 16px;
+    margin-bottom: 18px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #92400E;
+}
+
+.in-shop-banner svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--color-warning);
+}
+
+/* ══ Vehicle cell ══ */
+.vehicle-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.vehicle-cell .v-name {
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+.vehicle-cell .v-plate {
+    display: inline-block;
+    background: #F3F4F6;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-secondary);
+}
+
+/* ══ Service type badge ══ */
+.service-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--color-warning-light);
+    color: #92400E;
+    border: 1px solid #FCD34D;
+    white-space: nowrap;
+}
+
+.service-type-badge svg {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+}
+
+/* ══ Mechanic / Centre cell ══ */
+.mech-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mech-cell .mech-name {
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+.mech-cell .mech-centre {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* ══ Status badges for service logs ══ */
+.badge-in-progress {
+    background: var(--color-warning-light);
+    color: #92400E;
+}
+
+.badge-complete-service {
+    background: var(--color-success-light);
+    color: #065F46;
+}
+
+/* ══ Cost cell ══ */
+.cost-cell {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-warning);
+}
+
+/* ══ Complete action button ══ */
+.btn-mark-complete {
+    background: var(--color-success-light);
+    color: #065F46;
+    border: 1px solid var(--color-success);
+    border-radius: var(--border-radius-sm);
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.btn-mark-complete:hover {
+    background: var(--color-success);
+    color: #fff;
+}
+
+/* Action buttons group */
+.log-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+/* ══ In-Shop info box inside modal ══ */
+.in-shop-info-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    border-radius: var(--border-radius-md);
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    font-size: 0.825rem;
+    color: #9A3412;
+    line-height: 1.4;
+}
+
+.in-shop-info-box svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: #EA580C;
+}
+
+/* Hide the in-shop box when editing (not creating) */
+.in-shop-info-box.editing-mode {
+    display: none;
+}
+
+/* ══ Completion toggle group ══ */
+.completion-toggle-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.completion-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.completion-toggle-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* When completed toggle is ON, hint turns green */
+.completion-toggle-hint.completed-state {
+    color: #065F46;
+    font-weight: 600;
+}
+
+/* ══ Form section label (matching trips style) ══ */
+.form-section-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin: 18px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-section-label svg {
+    width: 13px;
+    height: 13px;
+    color: var(--color-warning);
+}
+
+/* ══ Form banner ══ */
+.form-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: var(--border-radius-md);
+    font-size: 0.825rem;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+.form-banner svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.form-banner.error {
+    background: var(--color-danger-light);
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+/* ══ Loading bar ══ */
+.loading-bar {
+    height: 3px;
+    background: #E5E7EB;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    background: var(--color-warning);
+    border-radius: 4px;
+    animation: loading-slide 1.2s ease-in-out infinite;
+    width: 40%;
+}
+
+@keyframes loading-slide {
+    0% {
+        margin-left: -40%;
+    }
+
+    100% {
+        margin-left: 100%;
+    }
+}
+
+/* ══ Table footer ══ */
+.table-footer {
+    padding: 12px 22px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.result-count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ══ Row states ══ */
+.row-completed td:not(:last-child) {
+    opacity: 0.65;
+}
+
+/* ══ Modal wide ══ */
+.modal-lg {
+    max-width: 680px;
+}
+
+/* ══ Responsive ══ */
+@media (max-width: 768px) {
+    .maint-count-pill {
+        display: none;
+    }
+
+    .service-type-badge {
+        display: none;
+    }
+}

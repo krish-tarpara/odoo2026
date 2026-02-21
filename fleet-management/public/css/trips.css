@@ -1,0 +1,527 @@
+/* ============================================================
+   trips.css — Trip Dispatcher Page Styles
+   ============================================================ */
+
+/* ── Count Pill ── */
+.trips-count-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.trips-count-pill svg {
+    width: 15px;
+    height: 15px;
+    color: var(--color-primary);
+}
+
+/* ── Lifecycle Pipeline Strip ── */
+.pipeline-strip {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 10px 16px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    box-shadow: var(--shadow-sm);
+}
+
+.pipeline-arrow {
+    color: #D1D5DB;
+    font-size: 1.4rem;
+    line-height: 1;
+    padding: 0 6px;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.pipeline-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 18px;
+    border-radius: var(--border-radius-md);
+    border: 1.5px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    flex-shrink: 0;
+    min-width: 80px;
+    font-family: inherit;
+}
+
+.pipeline-stage:hover {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+.pipeline-stage.active-pipe {
+    background: var(--color-primary-light);
+    border-color: var(--color-primary);
+}
+
+.stage-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #D1D5DB;
+    display: block;
+}
+
+.stage-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stage-count {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+/* Stage colour accents */
+.stage-draft .stage-dot {
+    background: #6B7280;
+}
+
+.stage-draft.active-pipe {
+    background: #F3F4F6;
+    border-color: #9CA3AF;
+}
+
+.stage-draft.active-pipe .stage-label {
+    color: #374151;
+}
+
+.stage-dispatched .stage-dot {
+    background: var(--color-primary);
+}
+
+.stage-dispatched.active-pipe {
+    background: var(--color-primary-light);
+    border-color: var(--color-primary);
+}
+
+.stage-dispatched.active-pipe .stage-label {
+    color: var(--color-primary);
+}
+
+.stage-completed .stage-dot {
+    background: var(--color-success);
+}
+
+.stage-completed.active-pipe {
+    background: var(--color-success-light);
+    border-color: var(--color-success);
+}
+
+.stage-completed.active-pipe .stage-label {
+    color: #065F46;
+}
+
+.stage-cancelled .stage-dot {
+    background: var(--color-danger);
+}
+
+.stage-cancelled.active-pipe {
+    background: var(--color-danger-light);
+    border-color: var(--color-danger);
+}
+
+.stage-cancelled.active-pipe .stage-label {
+    color: #991B1B;
+}
+
+/* ── Route Cell ── */
+.route-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.route-from,
+.route-to {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.route-from .route-dot {
+    color: var(--color-success);
+}
+
+.route-to .route-dot {
+    color: var(--color-danger);
+}
+
+.route-from strong,
+.route-to strong {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.82rem;
+}
+
+.route-divider {
+    width: 1.5px;
+    height: 10px;
+    background: #E5E7EB;
+    margin-left: 4px;
+}
+
+/* ── Vehicle Cell ── */
+.vehicle-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.vehicle-cell .v-name {
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+.vehicle-cell .v-plate {
+    display: inline-block;
+    background: #F3F4F6;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-secondary);
+}
+
+/* ── Cargo Cell ── */
+.cargo-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cargo-weight {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.82rem;
+}
+
+.cargo-desc {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* ── Revenue Cell ── */
+.revenue-cell {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.profit-sub {
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+.profit-pos {
+    color: var(--color-success);
+}
+
+.profit-neg {
+    color: var(--color-danger);
+}
+
+/* ── Lifecycle Action Buttons ── */
+.lifecycle-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+.btn-dispatch {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius-sm);
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.btn-dispatch:hover {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.btn-complete {
+    background: var(--color-success-light);
+    color: #065F46;
+    border: 1px solid var(--color-success);
+    border-radius: var(--border-radius-sm);
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.btn-complete:hover {
+    background: var(--color-success);
+    color: #fff;
+}
+
+.btn-cancel-trip {
+    background: var(--color-danger-light);
+    color: #991B1B;
+    border: 1px solid #FECACA;
+    border-radius: var(--border-radius-sm);
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.btn-cancel-trip:hover {
+    background: var(--color-danger);
+    color: #fff;
+}
+
+/* ── Capacity Indicator (in modal) ── */
+.capacity-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 7px 12px;
+    background: var(--color-primary-light);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.8rem;
+}
+
+.cap-label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.cap-value {
+    font-weight: 700;
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Live Cargo Weight Bar ── */
+.cargo-check-bar {
+    margin-top: 8px;
+}
+
+.cargo-bar-track {
+    height: 7px;
+    background: #E5E7EB;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.cargo-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.35s ease, background 0.35s ease;
+    background: var(--color-success);
+}
+
+.cargo-bar-fill.over {
+    background: var(--color-danger);
+}
+
+.cargo-bar-fill.close {
+    background: var(--color-warning);
+}
+
+.cargo-bar-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.cargo-bar-label.ok {
+    color: var(--color-success);
+}
+
+.cargo-bar-label.over {
+    color: var(--color-danger);
+}
+
+.cargo-bar-label.close {
+    color: var(--color-warning);
+}
+
+/* ── Form Section Labels ── */
+.form-section-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin: 18px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-section-label svg {
+    width: 13px;
+    height: 13px;
+    color: var(--color-primary);
+}
+
+.form-section-label:first-child {
+    margin-top: 2px;
+}
+
+/* ── Form Banner ── */
+.form-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: var(--border-radius-md);
+    font-size: 0.825rem;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+.form-banner svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.form-banner.error {
+    background: var(--color-danger-light);
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+/* ── Modal wide variant ── */
+.modal-lg {
+    max-width: 720px;
+}
+
+/* ── Loading Bar ── */
+.loading-bar {
+    height: 3px;
+    background: #E5E7EB;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: 4px;
+    animation: loading-slide 1.2s ease-in-out infinite;
+    width: 40%;
+}
+
+@keyframes loading-slide {
+    0% {
+        margin-left: -40%;
+    }
+
+    100% {
+        margin-left: 100%;
+    }
+}
+
+/* ── Table footer ── */
+.table-footer {
+    padding: 12px 22px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.result-count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ── Row states ── */
+.row-cancelled td {
+    opacity: 0.5;
+}
+
+.row-completed td:not(:last-child) {
+    opacity: 0.75;
+}
+
+/* ── KPI colours ── */
+.kpi-icon.blue {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.kpi-icon.green {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.kpi-icon.amber {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+.kpi-icon.red {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+/* ── Confirm dialog action button colours ── */
+#confirmActionBtn.dispatching {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+}
+
+#confirmActionBtn.completing {
+    background: var(--color-success);
+    color: #fff;
+    border-color: var(--color-success);
+}
+
+#confirmActionBtn.cancelling {
+    background: var(--color-danger);
+    color: #fff;
+    border-color: var(--color-danger);
+}

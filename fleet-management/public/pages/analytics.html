@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics & Reports | FleetCommand — Fleet Intelligence</title>
+    <meta name="description"
+        content="Fleet-wide analytics: revenue vs operational cost trends, fuel efficiency charts, ROI by vehicle type, trip status breakdown, and CSV/PDF export.">
+    <meta name="keywords"
+        content="fleet analytics, ROI, fuel efficiency, reports, CSV export, fleet intelligence, cost analysis">
+    <meta name="author" content="FleetCommand">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#6366F1">
+
+    <link rel="canonical" href="/pages/analytics.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FleetCommand">
+    <meta property="og:title" content="Analytics & Reports — FleetCommand Fleet Management">
+    <meta property="og:description"
+        content="Fleet intelligence: fuel efficiency, ROI, cost breakdowns, and data exports.">
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366F1' stroke-width='2'><line x1='18' y1='20' x2='18' y2='10'/><line x1='12' y1='20' x2='12' y2='4'/><line x1='6' y1='20' x2='6' y2='14'/></svg>">
+
+    <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"FleetCommand — Analytics & Reports","description":"Fleet analytics, fuel efficiency charts, ROI reporting, and data export.","applicationCategory":"BusinessApplication","url":"/pages/analytics.html"}
+  </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../global.css">
+    <link rel="stylesheet" href="../css/analytics.css">
+
+    <!-- Chart.js (auto-bundles all chart types) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <!-- ══ SIDEBAR ══ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <rect x="1" y="3" width="15" height="13" />
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                        <circle cx="5.5" cy="18.5" r="2.5" />
+                        <circle cx="18.5" cy="18.5" r="2.5" />
+                    </svg>
+                </div>
+                <div class="sidebar-brand-text">
+                    <div class="brand-name">FleetCommand</div>
+                    <div class="brand-sub">Management System</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Main</div>
+                <a href="dashboard.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>Command Center
+                </a>
+                <div class="nav-section-label">Fleet</div>
+                <a href="vehicles.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="1" y="3" width="15" height="13" />
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                        <circle cx="5.5" cy="18.5" r="2.5" />
+                        <circle cx="18.5" cy="18.5" r="2.5" />
+                    </svg>Vehicle Registry
+                </a>
+                <a href="trips.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M3 11l19-9-9 19-2-8-8-2z" />
+                    </svg>Trip Dispatcher
+                </a>
+                <a href="maintenance.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                            d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                    </svg>Maintenance Logs
+                </a>
+                <div class="nav-section-label">People</div>
+                <a href="drivers.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                        <path d="M16 3.13a4 4 0 010 7.75" />
+                    </svg>Driver Profiles
+                </a>
+                <div class="nav-section-label">Finance</div>
+                <a href="fuel.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M3 22V8a2 2 0 012-2h2V4a1 1 0 011-1h4a1 1 0 011 1v2h2a2 2 0 012 2v14" />
+                        <path d="M14 22V12H10v10" />
+                    </svg>Fuel &amp; Expenses
+                </a>
+                <a href="analytics.html" class="nav-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>Analytics &amp; Reports
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user" onclick="handleLogout()" title="Click to sign out" role="button" tabindex="0">
+                    <div class="user-avatar" id="userAvatar">FM</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Fleet Manager</div>
+                        <div class="user-role" id="userRole">Fleet Manager</div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#6B7280"
+                        stroke-width="2" style="width:14px;height:14px;margin-left:auto">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ══ MAIN CONTENT ══ -->
+        <div class="main-content">
+            <header class="topbar">
+                <button class="btn btn-ghost btn-icon" id="mobile-menu-btn" onclick="toggleSidebar()"
+                    aria-label="Toggle sidebar" style="display:none">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <div class="topbar-title">
+                    <h1>Analytics &amp; Reports</h1>
+                    <p>Fleet intelligence — trends, efficiency &amp; ROI</p>
+                </div>
+                <div class="topbar-actions">
+                    <!-- Date range filter for all charts -->
+                    <div class="date-range-group" title="Filter charts by date range">
+                        <input type="date" class="form-control" id="fromDate" onchange="reloadAll()"
+                            aria-label="From date">
+                        <span class="date-sep">—</span>
+                        <input type="date" class="form-control" id="toDate" onchange="reloadAll()" aria-label="To date">
+                    </div>
+                    <!-- Export buttons -->
+                    <div class="export-group">
+                        <button class="btn btn-outline btn-sm export-btn" onclick="exportTripsCSV()"
+                            title="Download completed trips as CSV">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Trips CSV
+                        </button>
+                        <button class="btn btn-outline btn-sm export-btn" onclick="exportFuelCSV()"
+                            title="Download fuel logs as CSV">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Fuel CSV
+                        </button>
+                        <button class="btn btn-primary btn-sm export-btn" onclick="exportPDF()"
+                            title="Print / Save as PDF">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <polyline points="6 9 6 2 18 2 18 9" />
+                                <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+                                <rect x="6" y="14" width="12" height="8" />
+                            </svg>
+                            Print / PDF
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="page-content fade-in" id="main" role="main" aria-label="Analytics and Reports" id="printArea">
+
+                <!-- ── Summary KPI Strip ── -->
+                <div class="kpi-grid" id="kpiGrid">
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                </div>
+
+                <!-- ── Charts Row 1: Revenue vs Cost + Fuel Efficiency ── -->
+                <div class="charts-row">
+                    <div class="chart-card chart-wide">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-title">Revenue vs Operational Cost</div>
+                                <div class="chart-subtitle">Monthly comparison — completed trips (₹)</div>
+                            </div>
+                            <div class="chart-legend">
+                                <span class="legend-dot green"></span><span>Revenue</span>
+                                <span class="legend-dot red" style="margin-left:14px"></span><span>Op. Cost</span>
+                            </div>
+                        </div>
+                        <div class="chart-wrap">
+                            <canvas id="roiChart" aria-label="Monthly revenue vs operational cost chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-title">Fuel Efficiency Trend</div>
+                                <div class="chart-subtitle">Monthly avg km/L</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrap">
+                            <canvas id="efficiencyChart" aria-label="Monthly fuel efficiency trend chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Charts Row 2: Trip Status Donut + Vehicle Type Distribution ── -->
+                <div class="charts-row charts-row-equal">
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-title">Trip Status Breakdown</div>
+                                <div class="chart-subtitle">All trips by status</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrap chart-wrap-sm">
+                            <canvas id="tripStatusChart" aria-label="Trip status donut chart"></canvas>
+                        </div>
+                        <div class="donut-legend" id="tripStatusLegend"></div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-title">Fuel Cost by Vehicle Type</div>
+                                <div class="chart-subtitle">Aggregate cost (₹) per fleet category</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrap chart-wrap-sm">
+                            <canvas id="vehicleTypeChart" aria-label="Fuel cost by vehicle type bar chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-title">Monthly Fuel Spend</div>
+                                <div class="chart-subtitle">Total fuel cost per month (₹)</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrap chart-wrap-sm">
+                            <canvas id="fuelCostChart" aria-label="Monthly fuel cost bar chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Data Table: Top Trips by Revenue ── -->
+                <div class="card">
+                    <div class="analytics-card-header">
+                        <div class="analytics-card-title">Top Revenue-Generating Trips</div>
+                        <span class="badge-info" id="tripTableBadge">Completed trips · sorted by revenue</span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table" aria-label="Top trips by revenue">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Route</th>
+                                    <th scope="col">Vehicle</th>
+                                    <th scope="col">Driver</th>
+                                    <th scope="col">Distance</th>
+                                    <th scope="col">Fuel Cost</th>
+                                    <th scope="col">Revenue</th>
+                                    <th scope="col">Profit</th>
+                                    <th scope="col">ROI</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topTripsBody"></tbody>
+                        </table>
+                        <div class="empty-state hidden" id="tripTableEmpty">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <line x1="18" y1="20" x2="18" y2="10" />
+                                <line x1="12" y1="20" x2="12" y2="4" />
+                                <line x1="6" y1="20" x2="6" y2="14" />
+                            </svg>
+                            <h3>No completed trips yet</h3>
+                            <p>Dispatch and complete trips to see revenue analytics.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/analytics.js"></script>
+</body>
+
+</html>

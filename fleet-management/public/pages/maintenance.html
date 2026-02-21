@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ══ Core ══ -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ══ Primary SEO ══ -->
+    <title>Maintenance Logs | FleetCommand — Vehicle Service & Repair Tracking</title>
+    <meta name="description"
+        content="Track vehicle maintenance, repairs and service events. Log oil changes, brake services, engine repairs and more. Auto-flags vehicles as In Shop on log creation.">
+    <meta name="keywords"
+        content="fleet maintenance, service logs, vehicle repair, oil change, brake service, engine repair, maintenance tracking, fleet management">
+    <meta name="author" content="FleetCommand">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#F59E0B">
+
+    <!-- ══ Canonical ══ -->
+    <link rel="canonical" href="/pages/maintenance.html">
+
+    <!-- ══ Open Graph ══ -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FleetCommand">
+    <meta property="og:title" content="Maintenance Logs — FleetCommand Fleet Management">
+    <meta property="og:description"
+        content="Fleet vehicle service and maintenance tracker. Log repairs, set vehicles In Shop, and mark completions.">
+    <meta property="og:url" content="/pages/maintenance.html">
+
+    <!-- ══ Favicon ══ -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F59E0B' stroke-width='2'><path d='M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z'/></svg>">
+
+    <!-- ══ Structured Data ══ -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FleetCommand — Maintenance Logs",
+    "description": "Vehicle service and maintenance log management. Tracks repairs, auto-sets In Shop status, and manages service completion lifecycle.",
+    "applicationCategory": "BusinessApplication",
+    "url": "/pages/maintenance.html"
+  }
+  </script>
+
+    <!-- ══ Fonts ══ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- ══ Stylesheets ══ -->
+    <link rel="stylesheet" href="../global.css">
+    <link rel="stylesheet" href="../css/maintenance.css">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <!-- ══ SIDEBAR ══ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <rect x="1" y="3" width="15" height="13" />
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                        <circle cx="5.5" cy="18.5" r="2.5" />
+                        <circle cx="18.5" cy="18.5" r="2.5" />
+                    </svg>
+                </div>
+                <div class="sidebar-brand-text">
+                    <div class="brand-name">FleetCommand</div>
+                    <div class="brand-sub">Management System</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Main</div>
+                <a href="dashboard.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    Command Center
+                </a>
+
+                <div class="nav-section-label">Fleet</div>
+                <a href="vehicles.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="1" y="3" width="15" height="13" />
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                        <circle cx="5.5" cy="18.5" r="2.5" />
+                        <circle cx="18.5" cy="18.5" r="2.5" />
+                    </svg>
+                    Vehicle Registry
+                </a>
+                <a href="trips.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M3 11l19-9-9 19-2-8-8-2z" />
+                    </svg>
+                    Trip Dispatcher
+                </a>
+                <a href="maintenance.html" class="nav-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                            d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    Maintenance Logs
+                </a>
+
+                <div class="nav-section-label">People</div>
+                <a href="drivers.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                        <path d="M16 3.13a4 4 0 010 7.75" />
+                    </svg>
+                    Driver Profiles
+                </a>
+
+                <div class="nav-section-label">Finance</div>
+                <a href="fuel.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M3 22V8a2 2 0 012-2h2V4a1 1 0 011-1h4a1 1 0 011 1v2h2a2 2 0 012 2v14" />
+                        <path d="M14 22V12H10v10M19 2h-2a2 2 0 00-2 2v4h4V4a2 2 0 00-2-2h2" />
+                    </svg>
+                    Fuel &amp; Expenses
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                    Analytics &amp; Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user" onclick="handleLogout()" title="Click to sign out" role="button" tabindex="0">
+                    <div class="user-avatar" id="userAvatar">FM</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Fleet Manager</div>
+                        <div class="user-role" id="userRole">Fleet Manager</div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#6B7280"
+                        stroke-width="2" style="width:14px;height:14px;margin-left:auto">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ══ MAIN CONTENT ══ -->
+        <div class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="btn btn-ghost btn-icon" id="mobile-menu-btn" onclick="toggleSidebar()"
+                    aria-label="Toggle sidebar" style="display:none">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <div class="topbar-title">
+                    <h1>Maintenance Logs</h1>
+                    <p>Vehicle service records &amp; repair lifecycle</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="maint-count-pill">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                        </svg>
+                        <span id="totalLogCount">0</span> Logs
+                    </div>
+                    <button class="btn btn-primary" id="addLogBtn" onclick="openAddModal()">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Log Service
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="page-content fade-in" id="main" role="main" aria-label="Maintenance Logs">
+
+                <!-- KPI Strip -->
+                <div class="kpi-grid" id="kpiGrid">
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                </div>
+
+                <!-- In-Shop Alert Banner (shown when vehicles are In Shop) -->
+                <div class="in-shop-banner hidden" id="inShopBanner" role="alert" aria-live="polite">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                            d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    <span id="inShopBannerText">Vehicles currently in shop</span>
+                </div>
+
+                <!-- Filters + Table Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-row">
+                            <div style="display:flex;align-items:center;gap:10px">
+                                <div
+                                    style="width:32px;height:32px;background:linear-gradient(135deg,#D97706,#FCD34D);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="#fff" stroke-width="2.5" style="width:16px;height:16px">
+                                        <path
+                                            d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                                    </svg>
+                                </div>
+                                <div class="card-title" id="tableCardTitle">All Service Logs</div>
+                            </div>
+                        </div>
+                        <div class="filter-bar">
+                            <!-- Search (client-side) -->
+                            <div class="search-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                </svg>
+                                <input type="text" class="form-control" id="searchInput"
+                                    placeholder="Search vehicle, mechanic, service centre…" oninput="handleSearch()"
+                                    aria-label="Search service logs">
+                            </div>
+                            <!-- Service type filter -->
+                            <select class="form-control filter-select" id="typeFilter" onchange="loadLogs()"
+                                aria-label="Filter by service type">
+                                <option value="">All Service Types</option>
+                                <option value="Oil Change">Oil Change</option>
+                                <option value="Tire Replacement">Tire Replacement</option>
+                                <option value="Brake Service">Brake Service</option>
+                                <option value="Engine Repair">Engine Repair</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Body Repair">Body Repair</option>
+                                <option value="General Inspection">General Inspection</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <!-- Status filter (client-side) -->
+                            <select class="form-control filter-select" id="statusFilter" onchange="applyClientFilters()"
+                                aria-label="Filter by completion status">
+                                <option value="">All Statuses</option>
+                                <option value="pending">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                            <!-- Refresh -->
+                            <button class="btn btn-outline btn-icon" onclick="loadLogs()" title="Refresh"
+                                aria-label="Refresh">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10" />
+                                    <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-wrapper">
+                        <div class="loading-bar hidden" id="loadingBar">
+                            <div class="loading-bar-fill"></div>
+                        </div>
+                        <table class="data-table" aria-label="Service logs table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Vehicle</th>
+                                    <th scope="col">Service Type</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Cost</th>
+                                    <th scope="col">Mechanic / Centre</th>
+                                    <th scope="col">Odometer</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logTableBody"></tbody>
+                        </table>
+
+                        <div class="empty-state hidden" id="emptyState" role="status">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                            </svg>
+                            <h3>No service logs found</h3>
+                            <p>Try adjusting filters or log a new service event.</p>
+                            <button class="btn btn-primary" onclick="openAddModal()">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                                Log Service
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-footer">
+                        <span class="result-count" id="resultCount" role="status" aria-live="polite">Loading…</span>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ══ ADD / EDIT SERVICE LOG MODAL ══ -->
+    <div class="modal-overlay" id="logModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <span class="modal-title" id="modalTitle">New Service Log</span>
+                <button class="modal-close" onclick="closeModal('logModal')" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <!-- In-shop notice -->
+                <div class="in-shop-info-box" id="inShopNotice">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                    <span>Creating a new log will automatically set the selected vehicle status to <strong>"In
+                            Shop"</strong>.</span>
+                </div>
+
+                <form id="logForm" novalidate autocomplete="off">
+                    <input type="hidden" id="logId">
+
+                    <!-- Vehicle & Service Type -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="l-vehicle">Vehicle *</label>
+                            <select class="form-control" id="l-vehicle" required onchange="onVehicleSelectChange()"
+                                aria-required="true">
+                                <option value="">— Select Vehicle —</option>
+                            </select>
+                            <span class="form-error hidden" id="l-vehicle-err">Select a vehicle</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="l-type">Service Type *</label>
+                            <select class="form-control" id="l-type" required aria-required="true">
+                                <option value="">— Select Type —</option>
+                                <option value="Oil Change">Oil Change</option>
+                                <option value="Tire Replacement">Tire Replacement</option>
+                                <option value="Brake Service">Brake Service</option>
+                                <option value="Engine Repair">Engine Repair</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Body Repair">Body Repair</option>
+                                <option value="General Inspection">General Inspection</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="form-error hidden" id="l-type-err">Select a service type</span>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label class="form-label" for="l-description">Description</label>
+                        <textarea class="form-control" id="l-description" rows="2"
+                            placeholder="Brief description of the service work…" style="resize:vertical"></textarea>
+                    </div>
+
+                    <!-- Date, Cost, Odometer -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="l-date">Service Date *</label>
+                            <input type="date" class="form-control" id="l-date" required aria-required="true">
+                            <span class="form-error hidden" id="l-date-err">Service date is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="l-cost">Cost (₹) *</label>
+                            <input type="number" class="form-control" id="l-cost" placeholder="e.g. 5000" min="0"
+                                required aria-required="true">
+                            <span class="form-error hidden" id="l-cost-err">Enter a valid cost (≥ 0)</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="l-odometer">Odometer at Service (km)</label>
+                            <input type="number" class="form-control" id="l-odometer" placeholder="e.g. 52300" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="l-completed-date">Completed Date</label>
+                            <input type="date" class="form-control" id="l-completed-date">
+                        </div>
+                    </div>
+
+                    <!-- Mechanic & Service Centre -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="l-mechanic">Mechanic</label>
+                            <input type="text" class="form-control" id="l-mechanic" placeholder="e.g. Ravi Kumar">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="l-centre">Service Centre</label>
+                            <input type="text" class="form-control" id="l-centre"
+                                placeholder="e.g. Mahindra Authorised Centre, Pune">
+                        </div>
+                    </div>
+
+                    <!-- Is Completed toggle -->
+                    <div class="form-group completion-toggle-group">
+                        <label class="form-label">Service Completed?</label>
+                        <div class="completion-toggle-row">
+                            <label class="toggle-switch" for="l-completed" title="Mark this service as completed">
+                                <input type="checkbox" id="l-completed" onchange="onCompletedToggle()">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="completion-toggle-hint" id="completionHint">
+                                Toggle ON to mark service as done &amp; restore vehicle to <strong>Active</strong>
+                                status.
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="form-group">
+                        <label class="form-label" for="l-notes">Notes</label>
+                        <input type="text" class="form-control" id="l-notes" placeholder="Any additional notes…">
+                    </div>
+
+                    <!-- Error Banner -->
+                    <div class="form-banner error hidden" id="formError">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="8" x2="12" y2="12" />
+                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <span id="formErrorMsg"></span>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('logModal')">Cancel</button>
+                <button class="btn btn-primary" id="saveBtn" onclick="saveLog()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path
+                            d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    <span id="saveBtnText">Log Service</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ DELETE CONFIRM MODAL ══ -->
+    <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true">
+        <div class="modal confirm-dialog">
+            <div class="modal-body" style="padding:32px 24px">
+                <div class="confirm-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-1 14H6L5 6" />
+                        <path d="M10 11v6M14 11v6" />
+                        <path d="M9 6V4h6v2" />
+                    </svg>
+                </div>
+                <h3>Delete Service Log?</h3>
+                <p id="deleteMsg" style="margin-top:8px;color:var(--text-secondary);font-size:0.875rem">
+                    This will permanently remove the service record.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('deleteModal')">Cancel</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-1 14H6L5 6" />
+                    </svg>
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/maintenance.js"></script>
+</body>
+
+</html>

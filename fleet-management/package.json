@@ -1,0 +1,13 @@
+{
+    "name": "fleetcommand",
+    "version": "1.0.0",
+    "description": "FleetCommand — Fleet Management Dashboard",
+    "scripts": {
+        "start": "node server/server.js",
+        "dev": "node server/server.js",
+        "seed": "node server/seed.js"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}

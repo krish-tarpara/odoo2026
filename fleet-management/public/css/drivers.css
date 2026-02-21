@@ -1,0 +1,451 @@
+/* ============================================================
+   drivers.css — Driver Performance & Safety Page Styles
+   ============================================================ */
+
+/* ══ Count pill ══ */
+.driver-count-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.driver-count-pill svg {
+    width: 15px;
+    height: 15px;
+    color: #8B5CF6;
+}
+
+/* ══ KPI icon colours ══ */
+.kpi-icon.purple {
+    background: #EDE9FE;
+    color: #8B5CF6;
+}
+
+.kpi-icon.green {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.kpi-icon.red {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.kpi-icon.amber {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+/* ══ Expiry warning banner ══ */
+.expiry-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-danger-light);
+    border: 1px solid #FECACA;
+    border-radius: var(--border-radius-md);
+    padding: 11px 16px;
+    margin-bottom: 18px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #991B1B;
+}
+
+.expiry-banner svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--color-danger);
+}
+
+/* ══ Driver name cell ══ */
+.driver-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.driver-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #EDE9FE;
+    color: #8B5CF6;
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    letter-spacing: 0.5px;
+}
+
+.driver-avatar.suspended {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.driver-avatar.on-duty {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.driver-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.driver-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.driver-contact {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* ══ Licence cell ══ */
+.licence-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.licence-no {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.4px;
+}
+
+/* ══ Safety score bar ══ */
+.safety-score-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 110px;
+}
+
+.safety-score-track {
+    flex: 1;
+    height: 6px;
+    background: #E5E7EB;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.safety-score-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.safety-score-fill.high {
+    background: var(--color-success);
+}
+
+.safety-score-fill.mid {
+    background: var(--color-warning);
+}
+
+.safety-score-fill.low {
+    background: var(--color-danger);
+}
+
+.safety-score-num {
+    font-weight: 800;
+    font-size: 0.82rem;
+    min-width: 30px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.safety-score-num.high {
+    color: var(--color-success);
+}
+
+.safety-score-num.mid {
+    color: var(--color-warning);
+}
+
+.safety-score-num.low {
+    color: var(--color-danger);
+}
+
+/* ══ Completion rate pill ══ */
+.completion-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.completion-pill.high {
+    background: var(--color-success-light);
+    color: #065F46;
+}
+
+.completion-pill.mid {
+    background: var(--color-warning-light);
+    color: #92400E;
+}
+
+.completion-pill.low {
+    background: var(--color-danger-light);
+    color: #991B1B;
+}
+
+/* ══ Status quick-toggle buttons ══ */
+.status-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s;
+}
+
+.status-btn:hover {
+    opacity: 0.8;
+}
+
+.status-btn.on-duty {
+    background: var(--color-success-light);
+    color: #065F46;
+}
+
+.status-btn.off-duty {
+    background: #F3F4F6;
+    color: #6B7280;
+}
+
+.status-btn.suspended {
+    background: var(--color-danger-light);
+    color: #991B1B;
+}
+
+/* Blocked-from-assignment indicator */
+.blocked-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #FEE2E2;
+    color: #991B1B;
+    font-size: 0.65rem;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+.blocked-chip svg {
+    width: 9px;
+    height: 9px;
+}
+
+/* ══ Expiry badge ══ */
+/* Uses global .badge-expired and .badge-expiring */
+.expiry-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.expiry-date-text {
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ══ Form: score preview chip ══ */
+.score-preview {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-left: 8px;
+    vertical-align: middle;
+    transition: all 0.2s;
+}
+
+.score-preview.high {
+    background: var(--color-success-light);
+    color: #065F46;
+}
+
+.score-preview.mid {
+    background: var(--color-warning-light);
+    color: #92400E;
+}
+
+.score-preview.low {
+    background: var(--color-danger-light);
+    color: #991B1B;
+}
+
+/* ══ Expiry preview in form ══ */
+.expiry-preview {
+    margin-top: 6px;
+    padding: 5px 10px;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.expiry-preview.expired {
+    background: var(--color-danger-light);
+    color: #991B1B;
+}
+
+.expiry-preview.expiring {
+    background: var(--color-warning-light);
+    color: #92400E;
+}
+
+.expiry-preview.valid {
+    background: var(--color-success-light);
+    color: #065F46;
+}
+
+/* ══ Driver blocked notice (modal) ══ */
+.driver-blocked-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-danger-light);
+    border: 1px solid #FECACA;
+    border-radius: var(--border-radius-md);
+    padding: 11px 14px;
+    margin-bottom: 16px;
+    font-size: 0.825rem;
+    color: #991B1B;
+}
+
+.driver-blocked-notice svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* ══ Form banner ══ */
+.form-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: var(--border-radius-md);
+    font-size: 0.825rem;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+.form-banner svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.form-banner.error {
+    background: var(--color-danger-light);
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+/* ══ Loading bar ══ */
+.loading-bar {
+    height: 3px;
+    background: #E5E7EB;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    background: #8B5CF6;
+    border-radius: 4px;
+    animation: loading-slide 1.2s ease-in-out infinite;
+    width: 40%;
+}
+
+@keyframes loading-slide {
+    0% {
+        margin-left: -40%;
+    }
+
+    100% {
+        margin-left: 100%;
+    }
+}
+
+/* ══ Table footer ══ */
+.table-footer {
+    padding: 12px 22px;
+    border-top: 1px solid var(--border-color);
+}
+
+.result-count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ══ Modal lg ══ */
+.modal-lg {
+    max-width: 660px;
+}
+
+/* ══ Status modal confirm icon colours ══ */
+.confirm-icon.on-duty {
+    background: var(--color-success-light);
+}
+
+.confirm-icon.on-duty svg {
+    color: var(--color-success);
+}
+
+.confirm-icon.off-duty {
+    background: #F3F4F6;
+}
+
+.confirm-icon.off-duty svg {
+    color: #6B7280;
+}
+
+.confirm-icon.suspended {
+    background: var(--color-danger-light);
+}
+
+.confirm-icon.suspended svg {
+    color: var(--color-danger);
+}
+
+/* ══ Responsive ══ */
+@media (max-width: 768px) {
+    .driver-count-pill {
+        display: none;
+    }
+
+    .safety-score-track {
+        display: none;
+    }
+}

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ══ Core ══ -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ══ Primary SEO ══ -->
+    <title>Trip Dispatcher | FleetCommand — Cargo & Route Management</title>
+    <meta name="description"
+        content="Dispatch and manage cargo trips end-to-end. Assign vehicles and drivers, validate cargo weight against capacity, and track trip lifecycle from Draft to Completed.">
+    <meta name="keywords"
+        content="trip management, cargo dispatch, fleet routing, trip lifecycle, vehicle dispatch, driver assignment, freight management, trip tracking">
+    <meta name="author" content="FleetCommand">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#4F46E5">
+
+    <!-- ══ Canonical ══ -->
+    <link rel="canonical" href="/pages/trips.html">
+
+    <!-- ══ Open Graph ══ -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FleetCommand">
+    <meta property="og:title" content="Trip Dispatcher — FleetCommand Fleet Management">
+    <meta property="og:description"
+        content="Assign vehicles and drivers to cargo trips. Auto-validates cargo weight, enforces lifecycle rules (Draft → Dispatched → Completed).">
+    <meta property="og:url" content="/pages/trips.html">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- ══ Twitter Card ══ -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Trip Dispatcher — FleetCommand">
+    <meta name="twitter:description"
+        content="Full cargo trip lifecycle management. Dispatch, track, and complete freight operations.">
+    <meta name="twitter:site" content="@FleetCommand">
+
+    <!-- ══ Mobile ══ -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FleetCommand">
+
+    <!-- ══ Favicon ══ -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234F46E5' stroke-width='2'><path d='M3 11l19-9-9 19-2-8-8-2z'/></svg>">
+
+    <!-- ══ JSON-LD: WebApplication ══ -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FleetCommand — Trip Dispatcher",
+    "description": "Cargo trip lifecycle management: assign vehicles and drivers, validate payload capacity, and track each trip from Draft through Completion.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "url": "/pages/trips.html",
+    "author": { "@type": "Organization", "name": "FleetCommand" },
+    "featureList": [
+      "Vehicle and driver assignment",
+      "Cargo weight validation against capacity",
+      "Trip lifecycle: Draft → Dispatched → Completed → Cancelled",
+      "Real-time status badges",
+      "Revenue and profit tracking"
+    ]
+  }
+  </script>
+
+    <!-- ══ JSON-LD: BreadcrumbList ══ -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Dashboard", "item": "/pages/dashboard.html" },
+      { "@type": "ListItem", "position": 2, "name": "Trip Dispatcher", "item": "/pages/trips.html" }
+    ]
+  }
+  </script>
+
+    <!-- ══ Fonts preconnect ══ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- ══ Stylesheets ══ -->
+    <link rel="stylesheet" href="../global.css">
+    <link rel="stylesheet" href="../css/trips.css">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <!-- ══ SIDEBAR ══ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <rect x="1" y="3" width="15" height="13" />
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                        <circle cx="5.5" cy="18.5" r="2.5" />
+                        <circle cx="18.5" cy="18.5" r="2.5" />
+                    </svg>
+                </div>
+                <div class="sidebar-brand-text">
+                    <div class="brand-name">FleetCommand</div>
+                    <div class="brand-sub">Management System</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Main</div>
+                <a href="dashboard.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    Command Center
+                </a>
+
+                <div class="nav-section-label">Fleet</div>
+                <a href="vehicles.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="1" y="3" width="15" height="13" />
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                        <circle cx="5.5" cy="18.5" r="2.5" />
+                        <circle cx="18.5" cy="18.5" r="2.5" />
+                    </svg>
+                    Vehicle Registry
+                </a>
+                <a href="trips.html" class="nav-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M3 11l19-9-9 19-2-8-8-2z" />
+                    </svg>
+                    Trip Dispatcher
+                </a>
+                <a href="maintenance.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                            d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    Maintenance Logs
+                </a>
+
+                <div class="nav-section-label">People</div>
+                <a href="drivers.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                        <path d="M16 3.13a4 4 0 010 7.75" />
+                    </svg>
+                    Driver Profiles
+                </a>
+
+                <div class="nav-section-label">Finance</div>
+                <a href="fuel.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M3 22V8a2 2 0 012-2h2V4a1 1 0 011-1h4a1 1 0 011 1v2h2a2 2 0 012 2v14" />
+                        <path d="M14 22V12H10v10M19 2h-2a2 2 0 00-2 2v4h4V4a2 2 0 00-2-2h2" />
+                    </svg>
+                    Fuel &amp; Expenses
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                    Analytics &amp; Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user" onclick="handleLogout()">
+                    <div class="user-avatar" id="userAvatar">FM</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Fleet Manager</div>
+                        <div class="user-role" id="userRole">Fleet Manager</div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#6B7280"
+                        stroke-width="2" style="width:14px;height:14px;margin-left:auto">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ══ MAIN CONTENT ══ -->
+        <div class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="btn btn-ghost btn-icon" id="mobile-menu-btn" onclick="toggleSidebar()"
+                    aria-label="Toggle sidebar" style="display:none">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <div class="topbar-title">
+                    <h1>Trip Dispatcher</h1>
+                    <p>Cargo workflow management — Point A to Point B</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="trips-count-pill">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M3 11l19-9-9 19-2-8-8-2z" />
+                        </svg>
+                        <span id="totalTripCount">0</span> Trips
+                    </div>
+                    <button class="btn btn-primary" id="addTripBtn" onclick="openAddModal()">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        New Trip
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="page-content fade-in" id="main" role="main" aria-label="Trip Dispatcher">
+
+                <!-- KPI Strip -->
+                <div class="kpi-grid" id="kpiGrid">
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                    <div class="kpi-card skeleton-card">
+                        <div class="skeleton" style="height:80px"></div>
+                    </div>
+                </div>
+
+                <!-- Lifecycle Pipeline (visual swimlane) -->
+                <div class="pipeline-strip">
+                    <button class="pipeline-stage" id="pipe-all" onclick="filterByStatus('')">
+                        <span class="stage-label">All Trips</span>
+                        <span class="stage-count" id="pipe-count-all">—</span>
+                    </button>
+                    <div class="pipeline-arrow">›</div>
+                    <button class="pipeline-stage stage-draft" id="pipe-draft" onclick="filterByStatus('Draft')">
+                        <span class="stage-dot"></span>
+                        <span class="stage-label">Draft</span>
+                        <span class="stage-count" id="pipe-count-draft">—</span>
+                    </button>
+                    <div class="pipeline-arrow">›</div>
+                    <button class="pipeline-stage stage-dispatched" id="pipe-dispatched"
+                        onclick="filterByStatus('Dispatched')">
+                        <span class="stage-dot"></span>
+                        <span class="stage-label">Dispatched</span>
+                        <span class="stage-count" id="pipe-count-dispatched">—</span>
+                    </button>
+                    <div class="pipeline-arrow">›</div>
+                    <button class="pipeline-stage stage-completed" id="pipe-completed"
+                        onclick="filterByStatus('Completed')">
+                        <span class="stage-dot"></span>
+                        <span class="stage-label">Completed</span>
+                        <span class="stage-count" id="pipe-count-completed">—</span>
+                    </button>
+                    <div class="pipeline-arrow">›</div>
+                    <button class="pipeline-stage stage-cancelled" id="pipe-cancelled"
+                        onclick="filterByStatus('Cancelled')">
+                        <span class="stage-dot"></span>
+                        <span class="stage-label">Cancelled</span>
+                        <span class="stage-count" id="pipe-count-cancelled">—</span>
+                    </button>
+                </div>
+
+                <!-- Trips Table Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-row">
+                            <div style="display:flex;align-items:center;gap:10px">
+                                <div
+                                    style="width:32px;height:32px;background:linear-gradient(135deg,#059669,#34D399);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="#fff" stroke-width="2.5" style="width:16px;height:16px">
+                                        <path d="M3 11l19-9-9 19-2-8-8-2z" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">All Trips</div>
+                            </div>
+                        </div>
+                        <div class="filter-bar">
+                            <div class="search-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                </svg>
+                                <input type="text" class="form-control" id="searchInput"
+                                    placeholder="Search origin, destination, driver…" oninput="handleSearch()"
+                                    aria-label="Search trips">
+                            </div>
+                            <select class="form-control filter-select" id="statusFilter" onchange="loadTrips()"
+                                aria-label="Filter by status">
+                                <option value="">All Status</option>
+                                <option value="Draft">Draft</option>
+                                <option value="Dispatched">Dispatched</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                            <button class="btn btn-outline btn-icon" onclick="loadTrips()" title="Refresh"
+                                aria-label="Refresh trips">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10" />
+                                    <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <div class="loading-bar hidden" id="loadingBar">
+                            <div class="loading-bar-fill"></div>
+                        </div>
+                        <table class="data-table" aria-label="Trips table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Route</th>
+                                    <th scope="col">Vehicle</th>
+                                    <th scope="col">Driver</th>
+                                    <th scope="col">Cargo</th>
+                                    <th scope="col">Distance</th>
+                                    <th scope="col">Scheduled</th>
+                                    <th scope="col">Revenue</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tripTableBody"></tbody>
+                        </table>
+
+                        <div class="empty-state hidden" id="emptyState" role="status">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 11l19-9-9 19-2-8-8-2z" />
+                            </svg>
+                            <h3>No trips found</h3>
+                            <p>Adjust filters or dispatch a new trip.</p>
+                            <button class="btn btn-primary" onclick="openAddModal()">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                                New Trip
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-footer">
+                        <span class="result-count" id="resultCount" role="status" aria-live="polite">Loading…</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ══ ADD / EDIT TRIP MODAL ══ -->
+    <div class="modal-overlay" id="tripModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <span class="modal-title" id="modalTitle">New Trip</span>
+                <button class="modal-close" onclick="closeModal('tripModal')" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="tripForm" novalidate autocomplete="off">
+                    <input type="hidden" id="tripId">
+
+                    <!-- Route Section -->
+                    <div class="form-section-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        Route Details
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="t-origin">Origin *</label>
+                            <input type="text" class="form-control" id="t-origin" placeholder="e.g. Mumbai Warehouse"
+                                required list="originSuggestions" aria-required="true">
+                            <datalist id="originSuggestions">
+                                <option value="Mumbai Warehouse">
+                                <option value="Delhi Hub">
+                                <option value="Bangalore Depot">
+                                <option value="Chennai Terminal">
+                                <option value="Hyderabad Gate">
+                                <option value="Pune Yard">
+                                <option value="Jaipur Facility">
+                                <option value="Ahmedabad Main">
+                            </datalist>
+                            <span class="form-error hidden" id="t-origin-err">Origin is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="t-destination">Destination *</label>
+                            <input type="text" class="form-control" id="t-destination"
+                                placeholder="e.g. Surat Distribution" required list="destSuggestions"
+                                aria-required="true">
+                            <datalist id="destSuggestions">
+                                <option value="Surat Distribution">
+                                <option value="Kolkata Port">
+                                <option value="Indore Centre">
+                                <option value="Lucknow Store">
+                                <option value="Nagpur Transit">
+                                <option value="Coimbatore Plant">
+                                <option value="Vadodara Hub">
+                                <option value="Kochi Depot">
+                            </datalist>
+                            <span class="form-error hidden" id="t-destination-err">Destination is required</span>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle + Driver Section -->
+                    <div class="form-section-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="1" y="3" width="15" height="13" />
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                            <circle cx="5.5" cy="18.5" r="2.5" />
+                            <circle cx="18.5" cy="18.5" r="2.5" />
+                        </svg>
+                        Vehicle &amp; Driver
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="t-vehicle">Vehicle *</label>
+                            <select class="form-control" id="t-vehicle" required onchange="onVehicleChange()"
+                                aria-required="true">
+                                <option value="">Loading vehicles…</option>
+                            </select>
+                            <span class="form-error hidden" id="t-vehicle-err">Select a vehicle</span>
+                            <!-- Capacity indicator shown after vehicle picked -->
+                            <div class="capacity-indicator hidden" id="capacityIndicator">
+                                <span class="cap-label">Max capacity:</span>
+                                <span class="cap-value" id="capValue">—</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="t-driver">Driver *</label>
+                            <select class="form-control" id="t-driver" required aria-required="true">
+                                <option value="">Loading drivers…</option>
+                            </select>
+                            <span class="form-error hidden" id="t-driver-err">Select a driver</span>
+                        </div>
+                    </div>
+
+                    <!-- Cargo Section -->
+                    <div class="form-section-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z" />
+                            <line x1="7" y1="7" x2="7.01" y2="7" />
+                        </svg>
+                        Cargo Details
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="t-cargo-wt">Cargo Weight (kg) *</label>
+                            <input type="number" class="form-control" id="t-cargo-wt" placeholder="e.g. 5000" min="1"
+                                required oninput="onCargoWeightInput()" aria-required="true">
+                            <span class="form-error hidden" id="t-cargo-wt-err">Enter valid cargo weight</span>
+                            <!-- Live weight vs capacity bar -->
+                            <div class="cargo-check-bar hidden" id="cargoCheckBar">
+                                <div class="cargo-bar-track">
+                                    <div class="cargo-bar-fill" id="cargoBarFill"></div>
+                                </div>
+                                <span class="cargo-bar-label" id="cargoBarLabel"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="t-cargo-desc">Cargo Description</label>
+                            <input type="text" class="form-control" id="t-cargo-desc"
+                                placeholder="e.g. Electronic Goods" list="cargoTypes">
+                            <datalist id="cargoTypes">
+                                <option value="Electronic Goods">
+                                <option value="Textile Rolls">
+                                <option value="Auto Parts">
+                                <option value="FMCG Packages">
+                                <option value="Industrial Steel">
+                                <option value="Cement Bags">
+                                <option value="Medical Supplies">
+                                <option value="Food Grains">
+                                <option value="Pharma Boxes">
+                                <option value="Cold Storage Items">
+                            </datalist>
+                        </div>
+                    </div>
+
+                    <!-- Trip Meta -->
+                    <div class="form-section-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        Trip Meta
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="t-scheduled">Scheduled Date *</label>
+                            <input type="date" class="form-control" id="t-scheduled" required aria-required="true">
+                            <span class="form-error hidden" id="t-scheduled-err">Schedule date is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="t-status">Initial Status</label>
+                            <select class="form-control" id="t-status">
+                                <option value="Draft">Draft</option>
+                                <option value="Dispatched">Dispatched</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="t-distance">Distance (km)</label>
+                            <input type="number" class="form-control" id="t-distance" placeholder="e.g. 450" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="t-fuel-cost">Fuel Cost (₹)</label>
+                            <input type="number" class="form-control" id="t-fuel-cost" placeholder="e.g. 8000" min="0">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="t-revenue">Revenue (₹)</label>
+                            <input type="number" class="form-control" id="t-revenue" placeholder="e.g. 25000" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="t-notes">Notes</label>
+                            <input type="text" class="form-control" id="t-notes"
+                                placeholder="Any special instructions…">
+                        </div>
+                    </div>
+
+                    <!-- Error Banner -->
+                    <div class="form-banner error hidden" id="formError">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="8" x2="12" y2="12" />
+                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <span id="formErrorMsg"></span>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('tripModal')">Cancel</button>
+                <button class="btn btn-primary" id="saveBtn" onclick="saveTrip()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M3 11l19-9-9 19-2-8-8-2z" />
+                    </svg>
+                    <span id="saveBtnText">Dispatch Trip</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ LIFECYCLE ACTION MODAL ══ -->
+    <div class="modal-overlay" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="actionTitle">
+        <div class="modal confirm-dialog">
+            <div class="modal-body" style="padding:32px 24px;text-align:center">
+                <div class="confirm-icon" id="actionIcon"></div>
+                <h3 id="actionTitle" style="margin:12px 0 8px">Confirm Action</h3>
+                <p id="actionMsg" style="color:var(--text-secondary);font-size:0.875rem"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('actionModal')">Cancel</button>
+                <button class="btn" id="confirmActionBtn" onclick="confirmLifecycleAction()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ DELETE MODAL ══ -->
+    <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true">
+        <div class="modal confirm-dialog">
+            <div class="modal-body" style="padding:32px 24px">
+                <div class="confirm-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-1 14H6L5 6" />
+                        <path d="M10 11v6M14 11v6" />
+                        <path d="M9 6V4h6v2" />
+                    </svg>
+                </div>
+                <h3>Delete Trip?</h3>
+                <p id="deleteMsg" style="margin-top:8px;color:var(--text-secondary);font-size:0.875rem">This will
+                    permanently remove the trip record.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('deleteModal')">Cancel</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-1 14H6L5 6" />
+                    </svg>
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/trips.js"></script>
+</body>
+
+</html>

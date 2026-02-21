@@ -1,0 +1,501 @@
+/* ============================================================
+   dashboard.css — Command Center Dashboard Page Styles
+   Extends global.css tokens; white-bg / grey-card design system
+   ============================================================ */
+
+/* ── Page entry animation ── */
+.fade-in {
+    animation: fadein 0.45s ease both;
+}
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Last-updated pill ── */
+.last-updated-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.last-updated-pill svg {
+    width: 13px;
+    height: 13px;
+    color: var(--color-primary);
+}
+
+/* ── Dashboard filter bar ── */
+.dash-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+
+.filter-label svg {
+    width: 13px;
+    height: 13px;
+}
+
+.dash-filter-bar .filter-select {
+    min-width: 150px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%236B7280' d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+    appearance: none;
+}
+
+/* ── Active filter indicator on select ── */
+.dash-filter-bar .filter-select.active-filter {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    font-weight: 600;
+}
+
+/* ── Section header ── */
+.dash-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.dash-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.dash-section-title svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-primary);
+}
+
+.dash-section-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.dash-section-link:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+}
+
+/* ── KPI overrides ── */
+.kpi-grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* KPI icon colour variants (re-usable) */
+.kpi-icon.blue {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.kpi-icon.green {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.kpi-icon.amber {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+.kpi-icon.red {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.kpi-icon.purple {
+    background: var(--color-info-light);
+    color: var(--color-info);
+}
+
+.kpi-icon.slate {
+    background: #F3F4F6;
+    color: #6B7280;
+}
+
+/* Utilization progress bar inside KPI card */
+.utilization-bar-wrap {
+    margin-top: 2px;
+}
+
+.utilization-bar-track {
+    height: 5px;
+    background: #E5E7EB;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.utilization-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+    background: var(--color-primary);
+}
+
+.utilization-bar-fill.high {
+    background: var(--color-success);
+}
+
+.utilization-bar-fill.mid {
+    background: var(--color-warning);
+}
+
+.utilization-bar-fill.low {
+    background: var(--color-danger);
+}
+
+.utilization-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+/* Profit indicator colouring */
+.kpi-value.positive {
+    color: var(--color-success);
+}
+
+.kpi-value.negative {
+    color: var(--color-danger);
+}
+
+/* ── Skeleton loading ── */
+.skeleton-card {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #F3F4F6 25%, #E9EAEC 50%, #F3F4F6 75%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.4s infinite;
+    border-radius: var(--border-radius-md);
+}
+
+@keyframes skeletonShimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ── Bottom grid (vehicles + trips) ── */
+.dash-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+/* ── Dash vehicle list (inside card) ── */
+.dash-vehicle-card,
+.dash-trips-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.dash-vehicle-list,
+.dash-trips-list {
+    flex: 1;
+    padding: 12px;
+    min-height: 260px;
+    max-height: 380px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #E5E7EB transparent;
+}
+
+.card-footer-link {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Vehicle row in dash list */
+.dash-vehicle-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px;
+    border-radius: var(--border-radius-md);
+    transition: background var(--transition-fast);
+    cursor: default;
+    animation: row-fade 0.4s ease both;
+}
+
+.dash-vehicle-row:hover {
+    background: #F9FAFB;
+}
+
+.dvr-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dvr-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.dvr-icon.truck {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.dvr-icon.van {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.dvr-icon.bike {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+.dvr-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dvr-name {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dvr-plate {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.dvr-status {
+    flex-shrink: 0;
+}
+
+/* vehicle row skeleton */
+.vehicle-row-skeleton {
+    padding: 4px 0;
+}
+
+/* ── Trip row in dash trips panel ── */
+.dash-trip-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    border-radius: var(--border-radius-md);
+    transition: background var(--transition-fast);
+    animation: row-fade 0.4s ease both;
+    cursor: default;
+}
+
+.dash-trip-row:hover {
+    background: #F9FAFB;
+}
+
+.dtr-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+.dtr-dot.completed {
+    background: var(--color-success);
+}
+
+.dtr-dot.dispatched {
+    background: var(--color-primary);
+}
+
+.dtr-dot.draft {
+    background: #9CA3AF;
+}
+
+.dtr-dot.cancelled {
+    background: var(--color-danger);
+}
+
+.dtr-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dtr-route {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dtr-meta {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.dtr-badge {
+    flex-shrink: 0;
+}
+
+/* ── Empty state for lists ── */
+.dash-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 180px;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+}
+
+.dash-empty-state svg {
+    width: 36px;
+    height: 36px;
+    opacity: 0.35;
+}
+
+/* ── Region breakdown row (inside KPI) ── */
+.region-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.region-tag {
+    font-size: 0.64rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .dash-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    #mobile-menu-btn {
+        display: flex !important;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .kpi-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dash-filter-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .last-updated-pill {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Refresh button spin animation ── */
+@keyframes spin-once {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#refreshBtn.spinning svg {
+    animation: spin-once 0.5s ease;
+}
+
+/* ── Topbar subtitle live update ── */
+#dashSubtitle {
+    transition: opacity 0.3s;
+}
